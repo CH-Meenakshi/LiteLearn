@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LiteLearn</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: #4a90e2;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo h2 {
+            color: #fff;
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffde4d;
+        }
+
+        .about-main {
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #4a90e2, #00c4b4);
+            color: #fff;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .about-hero h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .about-subtitle {
+            font-size: 1.2rem;
+            margin: 0.5rem 0 0;
+            opacity: 0.9;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: #4a90e2;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background-color: #ffde4d;
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+        }
+
+        .about-text p, .about-text ul {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .about-text ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        .about-text li {
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .values-section {
+            padding: 3rem 0;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .values-section h2 {
+            text-align: center;
+            color: #4a90e2;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .values-section h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #ffde4d;
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background-color: #e6f3ff;
+            border: 2px solid #4a90e2;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:nth-child(2) {
+            background-color: #e6fff7;
+            border-color: #00c4b4;
+        }
+
+        .value-card:nth-child(3) {
+            background-color: #fff0e6;
+            border-color: #ff6f61;
+        }
+
+        .value-card:nth-child(4) {
+            background-color: #f0ffe6;
+            border-color: #28a745;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #4a90e2;
+        }
+
+        .value-card:nth-child(2) .value-icon {
+            color: #00c4b4;
+        }
+
+        .value-card:nth-child(3) .value-icon {
+            color: #ff6f61;
+        }
+
+        .value-card:nth-child(4) .value-icon {
+            color: #28a745;
+        }
+
+        .value-title {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .value-card p {
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .footer {
+            background-color: #4a90e2;
+            color: #fff;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-subtitle {
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-section {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.jpeg" alt="LiteLearn Logo" class="logo-img">
+                <h2>LiteLearn</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="about-main">
+        <div class="container">
+            <section class="about-hero">
+                <h1>About LiteLearn</h1>
+                <p class="about-subtitle">Making education accessible and simple for everyone</p>
+            </section>
+
+            <section class="about-content">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Welcome to LiteLearn</h2>
+                        <p>LiteLearn is a learning platform designed to make education accessible and simple for everyone. Our aim is to support learners, especially those without access to formal education, through easy-to-understand lessons.</p>
+                        
+                        <h2>What We Offer</h2>
+                        <ul>
+                            <li>Easy-to-understand lessons focusing on basic math concepts</li>
+                            <li>Interactive topics to engage learners</li>
+                            <li>Quizzes to reinforce learning</li>
+                            <li>Progress tracking to monitor improvement</li>
+                            <li>User-friendly platform suitable for all age groups</li>
+                            <li>Resources for students and self-learners</li>
+                        </ul>
+
+                        <h2>Our Purpose</h2>
+                        <p>This project is developed by a student with a passion for making learning inclusive. We focus on building strong foundations to help learners grow confidently. Join us and begin your journey with EduPortal today.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/pic1.jpg" alt="Learners engaging with EduPortal" class="about-img">
+        
+                    </div>
+                </div>
+            </section>
+
+            <section class="values-section">
+                <h2>Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🎯</div>
+                        <h3 class="value-title">Accessibility</h3>
+                        <p>Making education available to everyone, regardless of their background or circumstances.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💡</div>
+                        <h3 class="value-title">Simplicity</h3>
+                        <p>Providing clear and easy-to-understand educational content for all learners.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3 class="value-title">Inclusivity</h3>
+                        <p>Creating a welcoming platform for learners of all ages and backgrounds.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🌱</div>
+                        <h3 class="value-title">Growth</h3>
+                        <p>Encouraging continuous learning and skill development for everyone.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LiteLearn</h3>
+                    <p>Making quality education accessible and simple for everyone.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: 22bq1a1252@vvit.net</p>
+                    <p>Phone: +91 80083 10417</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 LiteLearn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

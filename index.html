@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiteLearn - Education for All</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+    /* Your existing styles remain unchanged */
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .logo-img {
+        height: 40px;
+        width: auto;
+    }
+    .hidden {
+        display: none;
+    }
+       /* Background with education image and light blue tint */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: 
+                linear-gradient(rgba(173, 216, 230, 0.3), rgba(173, 216, 230, 0.3)),
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        
+        /* Hero section styling */
+        .hero-section {
+            background: rgba(0, 0, 0, 0.5); /* Dark overlay for hero text readability */
+        }
+    </style>
+</style>
+   
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.jpeg" alt="LiteLearn Logo" class="logo-img">
+                <h2>LiteLearn</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="auth-item">
+                    <a href="#" class="nav-link" id="auth-link">
+                        <i class="fas fa-sign-in-alt"></i> <span id="auth-text">Login</span>
+                    </a>
+                </li>
+                <li id="profile-item" class="hidden">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="home">
+        <section class="hero-section" id="hero-section">
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <h1 class="hero-title">Education for Everyone</h1>
+                    <p class="hero-subtitle">Lightweight, accessible, and easy to follow</p>
+                    <button class="get-started-btn" onclick="window.location.href='login.html'">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="subjects-section" class="subjects-section hidden">
+            <div class="container">
+                <h2 class="section-title">Choose Your Subject</h2>
+                <div class="subjects-grid">
+                    <div class="subject-card" data-subject="basic-math">
+                        <div class="card-icon">📊</div>
+                        <h3>Basic Mathematics</h3>
+                        <p>Numbers, algebra, geometry and fundamental concepts</p>
+                    </div>
+                    <div class="subject-card" data-subject="basic-science">
+                        <div class="card-icon">🔬</div>
+                        <h3>Basic Science</h3>
+                        <p>Physics, chemistry, biology fundamentals</p>
+                    </div>
+                    <div class="subject-card" data-subject="c-programming">
+                        <div class="card-icon">💻</div>
+                        <h3>C Programming</h3>
+                        <p>Learn the foundation of programming with C language</p>
+                    </div>
+                    <div class="subject-card" data-subject="computer-basics">
+                        <div class="card-icon">🖥️</div>
+                        <h3>Computer Basics</h3>
+                        <p>Hardware, software, operating systems, and fundamentals</p>
+                    </div>
+                    <div class="subject-card" data-subject="data-structures">
+                        <div class="card-icon">🏗️</div>
+                        <h3>Data Structures</h3>
+                        <p>Arrays, linked lists, trees, graphs, and algorithms</p>
+                    </div>
+                    <div class="subject-card" data-subject="general-knowledge">
+                        <div class="card-icon">🌍</div>
+                        <h3>General Knowledge</h3>
+                        <p>World facts, history, geography, and current affairs</p>
+                    </div>
+                    <div class="subject-card" data-subject="java">
+                        <div class="card-icon">☕</div>
+                        <h3>Java Programming</h3>
+                        <p>Object-oriented programming with Java</p>
+                    </div>
+                    <div class="subject-card" data-subject="python">
+                        <div class="card-icon">🐍</div>
+                        <h3>Python Programming</h3>
+                        <p>Modern programming language for beginners and experts</p>
+                    </div>
+                    <div class="subject-card" data-subject="web-basics">
+                        <div class="card-icon">🌐</div>
+                        <h3>Web Development Basics</h3>
+                        <p>HTML, CSS, JavaScript, and web technologies</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication state on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isAuthenticated') === 'true';
+            const heroSection = document.getElementById('hero-section');
+            const subjectsSection = document.getElementById('subjects-section');
+            const authText = document.getElementById('auth-text');
+            const authLink = document.getElementById('auth-link');
+            const profileItem = document.getElementById('profile-item');
+
+            if (isLoggedIn) {
+                // Show subjects and hide hero
+                heroSection.classList.add('hidden');
+                subjectsSection.classList.remove('hidden');
+                
+                // Update auth UI
+                authText.textContent = 'Logout';
+                authLink.onclick = function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isAuthenticated');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                };
+                profileItem.classList.remove('hidden');
+            } else {
+                // Show hero and hide subjects
+                heroSection.classList.remove('hidden');
+                subjectsSection.classList.add('hidden');
+                
+                // Update auth UI
+                authText.textContent = 'Login';
+                authLink.href = 'login.html';
+                authLink.onclick = null;
+                profileItem.classList.add('hidden');
+            }
+
+            // Set up subject card clicks
+            document.querySelectorAll('.subject-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const subjectId = this.getAttribute('data-subject');
+                    localStorage.setItem('currentSubject', subjectId);
+                    window.location.href = `subject.html?subject=${subjectId}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

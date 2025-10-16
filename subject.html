@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject - EduAccess</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="subject-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Ensure these styles exist for modules to display */
+        .modules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .module-item {
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+            transition: all 0.3s ease;
+        }
+        .module-item:hover {
+            background-color: #e0e0e0;
+            transform: translateX(5px);
+        }
+        .module-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .module-icon {
+            font-size: 24px;
+        }
+        .module-info h4 {
+            margin: 0;
+            color: #333;
+        }
+        .module-info p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.jpeg" alt="LiteLearn Logo" class="logo-img">
+                <h2>LiteLearn</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="auth-item">
+                    <a href="#" class="nav-link" id="auth-link">
+                        <i class="fas fa-sign-in-alt"></i> <span id="auth-text">Login</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="subject-main">
+        <div class="container">
+            <div class="subject-header">
+                <button onclick="window.location.href='index.html'" class="back-btn">← Back to Subjects</button>
+                <h1 id="subject-title">Subject Title</h1>
+                <p id="subject-description">Subject description</p>
+            </div>
+
+            <div class="learning-container">
+                <aside class="modules-sidebar">
+                    <h3>Modules</h3>
+                    <div id="modules-list" class="modules-list">
+                        <!-- Modules will be populated here -->
+                    </div>
+                </aside>
+
+                <main class="content-area">
+                    <div class="module-preview">
+                        <div class="preview-icon">📚</div>
+                        <h3>Select a Module</h3>
+                        <p>Choose a module from the list to start learning</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Original subject data with original paths
+        const subjectsData = {
+            'basic-math': {
+                title: 'Basic Mathematics',
+                description: 'Numbers, algebra, geometry and fundamental concepts',
+                icon: '📊',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/basic-math-module-${i+1}.html`
+                }))
+            },
+            'basic-science': {
+                title: 'Basic Science',
+                description: 'Physics, chemistry, biology fundamentals',
+                icon: '🔬',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/basic-science-module-${i+1}.html`
+                }))
+            },
+            'c-programming': {
+                title: 'C Programming',
+                description: 'Learn the foundation of programming with C language',
+                icon: '💻',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/c-programming-module-${i+1}.html`
+                }))
+            },
+            'computer-basics': {
+                title: 'Computer Basics',
+                description: 'Hardware, software, operating systems, and fundamentals',
+                icon: '🖥️',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/computer-basics-module-${i+1}.html`
+                }))
+            },
+            'data-structures': {
+                title: 'Data Structures',
+                description: 'Arrays, linked lists, trees, graphs, and algorithms',
+                icon: '🏗️',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/data-structures-module-${i+1}.html`
+                }))
+            },
+            'general-knowledge': {
+                title: 'General Knowledge',
+                description: 'World facts, history, geography, and current affairs',
+                icon: '🌍',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/general-knowledge-module-${i+1}.html`
+                }))
+            },
+            'java': {
+                title: 'Java Programming',
+                description: 'Object-oriented programming with Java',
+                icon: '☕',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/java-programming-module-${i+1}.html`
+                }))
+            },
+            'python': {
+                title: 'Python Programming',
+                description: 'Modern programming language for beginners and experts',
+                icon: '🐍',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/python-programming-module-${i+1}.html`
+                }))
+            },
+            'web-basics': {
+                title: 'Web Development Basics',
+                description: 'HTML, CSS, JavaScript, and web technologies',
+                icon: '🌐',
+                modules: Array.from({length: 10}, (_, i) => ({
+                    id: `module-${i+1}`,
+                    title: `Module ${i+1}`,
+                    path: `modules/web-development-module-${i+1}.html`
+                }))
+            }
+        };
+
+        // Initialize page - fixed version
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Check authentication
+            if (localStorage.getItem('isAuthenticated') !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // 2. Get subject from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const subjectId = urlParams.get('subject');
+            
+            if (!subjectId || !subjectsData[subjectId]) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // 3. Load subject data
+            const subject = subjectsData[subjectId];
+            document.getElementById('subject-title').textContent = subject.title;
+            document.getElementById('subject-description').textContent = subject.description;
+            document.title = `${subject.title} - EduAccess`;
+
+            // 4. Populate modules - fixed implementation
+            const modulesList = document.getElementById('modules-list');
+            if (modulesList) {
+                modulesList.innerHTML = subject.modules.map(module => `
+                    <div class="module-item">
+                        <a href="${module.path}" class="module-link">
+                            <div class="module-icon">${subject.icon}</div>
+                            <div class="module-info">
+                                <h4>${module.title}</h4>
+                                <p>${subject.title}</p>
+                            </div>
+                        </a>
+                    </div>
+                `).join('');
+            }
+
+            // 5. Update auth UI
+            const authText = document.getElementById('auth-text');
+            const authLink = document.getElementById('auth-link');
+            const profileItem = document.getElementById('profile-item');
+            
+            if (authText && authLink) {
+                authText.textContent = 'Logout';
+                authLink.onclick = function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isAuthenticated');
+                    window.location.href = 'index.html';
+                };
+            }
+            
+            if (profileItem) {
+                profileItem.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

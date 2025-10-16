@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LiteLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .toggle-form a {
+            color: #4a6bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .error-message {
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-message {
+            color: #00C851;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.jpeg" alt="LiteLearn Logo" class="logo-img">
+                <h2>LiteLearn</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="auth-item">
+                    <a href="login.html" class="nav-link active">
+                        <i class="fas fa-sign-in-alt"></i> <span>Login</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="login-main">
+        <div class="login-container">
+            <div class="login-card" id="loginCard">
+                <div class="login-header">
+                    <h1>Welcome to Lite-Learn</h1>
+                    <p>Please login to continue your learning</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div id="loginError" class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Sign In</button>
+                    
+                    <div class="toggle-form">
+                        Don't have an account? <a id="showSignup">Sign up here</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="login-card" id="signupCard" style="display: none;">
+                <div class="login-header">
+                    <h1>Create Account</h1>
+                    <p>Join us to start your learning journey</p>
+                </div>
+                
+                <form id="signupForm" class="login-form">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" name="email" required>
+                        <div id="emailError" class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" name="password" required>
+                        <small>Password must be at least 6 characters</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <div id="passwordError" class="error-message"></div>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Create Account</button>
+                    <div id="signupSuccess" class="success-message"></div>
+                    
+                    <div class="toggle-form">
+                        Already have an account? <a id="showLogin">Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple database using localStorage
+        const Database = {
+            usersKey: 'litelearn_users',
+            
+            init: function() {
+                if (!localStorage.getItem(this.usersKey)) {
+                    localStorage.setItem(this.usersKey, JSON.stringify([]));
+                }
+            },
+            
+            getUsers: function() {
+                return JSON.parse(localStorage.getItem(this.usersKey)) || [];
+            },
+            
+            addUser: function(user) {
+                const users = this.getUsers();
+                users.push(user);
+                localStorage.setItem(this.usersKey, JSON.stringify(users));
+            },
+            
+            findUserByEmail: function(email) {
+                const users = this.getUsers();
+                return users.find(user => user.email === email);
+            }
+        };
+
+        // Initialize database
+        Database.init();
+
+        // Auth functions
+        const Auth = {
+            login: function(email, password) {
+                const user = Database.findUserByEmail(email);
+                if (!user) {
+                    return { success: false, message: "User not found" };
+                }
+                
+                if (user.password !== password) {
+                    return { success: false, message: "Incorrect password" };
+                }
+                
+                // Set authentication flag in localStorage
+                localStorage.setItem('isAuthenticated', 'true');
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                return { success: true, user };
+            },
+            
+            signup: function(name, email, password) {
+                if (Database.findUserByEmail(email)) {
+                    return { success: false, message: "Email already registered" };
+                }
+                
+                const newUser = {
+                    id: Date.now().toString(),
+                    name,
+                    email,
+                    password,
+                    createdAt: new Date().toISOString()
+                };
+                
+                Database.addUser(newUser);
+                return { success: true, user: newUser };
+            },
+            
+            isLoggedIn: function() {
+                return localStorage.getItem('isAuthenticated') === 'true';
+            },
+            
+            getCurrentUser: function() {
+                return JSON.parse(localStorage.getItem('currentUser'));
+            },
+            
+            logout: function() {
+                localStorage.removeItem('isAuthenticated');
+                localStorage.removeItem('currentUser');
+            }
+        };
+
+        // DOM elements
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginCard = document.getElementById('loginCard');
+        const signupCard = document.getElementById('signupCard');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const loginError = document.getElementById('loginError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const signupSuccess = document.getElementById('signupSuccess');
+
+        // Toggle between login and signup forms
+        showSignup.addEventListener('click', () => {
+            loginCard.style.display = 'none';
+            signupCard.style.display = 'block';
+            clearFormErrors();
+        });
+
+        showLogin.addEventListener('click', () => {
+            signupCard.style.display = 'none';
+            loginCard.style.display = 'block';
+            clearFormErrors();
+        });
+
+        function clearFormErrors() {
+            loginError.style.display = 'none';
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            signupSuccess.style.display = 'none';
+        }
+
+        // Login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                loginError.textContent = 'Please enter both email and password';
+                loginError.style.display = 'block';
+                return;
+            }
+            
+            const result = Auth.login(email, password);
+            if (result.success) {
+                // Redirect to index.html which will show subjects grid
+                window.location.href = 'index.html';
+            } else {
+                loginError.textContent = result.message;
+                loginError.style.display = 'block';
+            }
+        });
+
+        // Signup form submission
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Clear previous errors
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            signupSuccess.style.display = 'none';
+            
+            // Validate password
+            if (password.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                passwordError.style.display = 'block';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                passwordError.textContent = 'Passwords do not match';
+                passwordError.style.display = 'block';
+                return;
+            }
+            
+            // Attempt to create account
+            const result = Auth.signup(name, email, password);
+            if (result.success) {
+                signupSuccess.textContent = 'Account created successfully! You can now login.';
+                signupSuccess.style.display = 'block';
+                
+                // Clear form
+                signupForm.reset();
+                
+                // Show login form after 2 seconds
+                setTimeout(() => {
+                    signupCard.style.display = 'none';
+                    loginCard.style.display = 'block';
+                    signupSuccess.style.display = 'none';
+                    
+                    // Pre-fill login email
+                    document.getElementById('email').value = email;
+                }, 2000);
+            } else {
+                emailError.textContent = result.message;
+                emailError.style.display = 'block';
+            }
+        });
+
+        // Check if user is already logged in
+        if (Auth.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

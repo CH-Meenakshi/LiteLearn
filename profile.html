@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiteLearn - My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Background with light blue tint */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: 
+                linear-gradient(rgba(173, 216, 230, 0.3), 
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'));
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navigation styles */
+        .navbar {
+            background-color: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 15px 0;
+            position: relative;
+        }
+        .nav-container {
+            width: 90%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Profile content styles */
+        .profile-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            back-ground: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        .profile-header {
+            margin-bottom: 30px;
+        }
+        .profile-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .user-info {
+            back-ground: rgba(248, 249, 250, 0.7);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .user-detail {
+            margin-bottom: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        .user-detail strong {
+            display: inline-block;
+            width: 80px;
+            color: #2c3e50;
+        }
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: rgba(230, 247, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: #2c3e50;
+            border: 3px solid white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .profile-container {
+                margin: 30px 15px;
+                padding: 20px;
+            }
+            .nav-menu {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.jpeg" alt="LiteLearn Logo" class="logo-img">
+                <h2>LiteLearn</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link" id="logout-link">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1>My Profile</h1>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-detail">
+                    <strong>Name:</strong>
+                    <span id="user-name">Loading...</span>
+                </div>
+                <div class="user-detail">
+                    <strong>Email:</strong>
+                    <span id="user-email">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const isLoggedIn = localStorage.getItem('isAuthenticated') === 'true';
+            let currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            
+            // Redirect if not logged in
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Display user info
+            const userNameElement = document.getElementById('user-name');
+            const userEmailElement = document.getElementById('user-email');
+            
+            userNameElement.textContent = currentUser.name || 'User';
+            userEmailElement.textContent = currentUser.email || 'No email provided';
+            
+            // Generate avatar from first letter of name
+            if (currentUser.name) {
+                const avatar = document.querySelector('.user-avatar');
+                avatar.innerHTML = currentUser.name.charAt(0).toUpperCase();
+                avatar.style.backgroundColor = getRandomLightColor();
+            }
+            
+            // Logout functionality
+            document.getElementById('logout-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('isAuthenticated');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+            
+            // Helper function for random light color
+            function getRandomLightColor() {
+                const hue = Math.floor(Math.random() * 360);
+                return `hsla(${hue}, 80%, 85%, 0.8)`;
+            }
+        });
+    </script>
+</body>
+</html>
